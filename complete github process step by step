@@ -1,0 +1,83 @@
+============================================================
+           OSAMA'S GIT CHEAT SHEET (MASTER BRANCH)
+============================================================
+
+1. Master branch mai code push krnay kelye:
+   git push origin master
+
+2. Jab message ya history change ki ho (Zabardasti push):
+   git push origin master --force
+
+3. Commits messages aur IDs check krnay kelye:
+   git log --oneline
+
+4. Sab se aakhri (Latest) commit ka message foran badalna:
+   git commit --amend -m "Yahan naya sahi message likhen"
+
+5. Purane (Specific) commit ka message badalne kelye (3 commits piche):
+   git rebase -i HEAD~3
+   (Editor khulne pr 'pick' ko mita kr 'reword' likhen)
+
+6. Agar rebase k waqt kuch galti ho jaye to cancel krnay kelye:
+   git rebase --abort
+
+7. Agar koi commit delete ho jaye to purani IDs dhoondnay kelye:
+   git reflog
+
+8. Project ki shuruat se lekar ab tak ki history dekhnay kelye:
+   git rebase -i --root
+
+------------------------------------------------------------
+VIM EDITOR COMMANDS (Kaali Screen kelye):
+------------------------------------------------------------
+- 'i'   : Likhna shuru krnay kelye (Insert mode)
+- 'Esc' : Likhna khatam krnay kelye
+- ':wq' : Save kr k bahar nikalnay kelye (Write & Quit)
+- ':q!' : Bina save kiye bahar nikalnay kelye (Cancel)
+============================================================
+
+============================================================
+          MULTIPLE BRANCHES COMMANDS
+============================================================
+
+1. Nayi branch bana kr us pr shift hona:
+   git checkout -b branch_ka_naam
+
+2. Purani branch (e.g. master) pr wapis jana:
+   git checkout master
+
+3. Specific branch ka code GitHub pr bhejna:
+   git push origin branch_ka_naam
+
+4. Specific branch pr Force Push krna:
+   git push origin branch_ka_naam --force
+
+5. Check krna k abhi aap kis branch pr hain:
+   git branch
+
+*Note: Rebase, Log, aur Amend wali baqi saari commands 
+ bilkul same rahengi, un pr koi farq nahi parega.*
+============================================================
+
+
+============================================================
+              MERGING BRANCHES (Local)
+============================================================
+
+0.1 agr check krna ho k kis branch mai hun  
+    git branch 
+
+1. Pehle us branch pr jayein jis mein code "shamil" krna hay:
+   git checkout master
+
+2. Doosri branch ka code is mein merge krnay kelye:
+   git merge branch_ka_naam
+   (Example: git merge about-page)
+
+3. Merge krnay k baad GitHub pr update krnay kelye:
+   git push origin master
+
+*PRO TIP: Agar merge krnay k baad boht saaray conflicts aayein
+ aur aap darr jayein, to isay cancel krnay kelye:
+ git merge --abort
+============================================================
